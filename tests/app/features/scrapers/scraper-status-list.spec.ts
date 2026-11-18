@@ -1,11 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { ScraperStatusList } from '@app/features/scrapers/scraper-status-list';
-import { ScraperStatusRow } from '@app/types/scrapers';
+import { ScraperStatus } from '@app/types/api-dtos';
 
-const status = (overrides: Partial<ScraperStatusRow> = {}): ScraperStatusRow => ({
+const status = (overrides: Partial<ScraperStatus> = {}): ScraperStatus => ({
   scraper: 'amazon-pdp-1',
-  lastReportAt: new Date(2026, 9, 26, 11, 59),
-  minutesAgo: 1,
   stopped: false,
   itemsPerSecond: 12.34,
   requestsPerSecond: 7.5,
@@ -16,7 +14,7 @@ const status = (overrides: Partial<ScraperStatusRow> = {}): ScraperStatusRow => 
   ...overrides,
 });
 
-const render = async (rows: ScraperStatusRow[]) => {
+const render = async (rows: ScraperStatus[]) => {
   const fixture = TestBed.createComponent(ScraperStatusList);
   fixture.componentRef.setInput('rows', rows);
   await fixture.whenStable();
@@ -45,9 +43,6 @@ describe('ScraperStatusList', () => {
 
     expect(headers).toEqual(['Scraper', 'Items/s', 'RPS', 'Pending', 'Connections']);
     expect(row.classList).not.toContain('stopped');
-    expect(row.querySelector('.status')?.getAttribute('title')).toBe(
-      'Running, last report 26.10 11:59',
-    );
     expect(row.querySelector('.status')?.textContent?.trim()).toBe('Running');
     expect(cells(row)[0]).toContain('amazon-pdp-1');
     expect(cells(row).slice(1)).toEqual(['12,3', '7,5 / 10', '45 / 50', '23']);
@@ -63,7 +58,7 @@ describe('ScraperStatusList', () => {
   });
 
   it('marks a stopped scraper and leaves out the bars without a limit', async () => {
-    const element = await render([status({ stopped: true, minutesAgo: 20, rps: 0 })]);
+    const element = await render([status({ stopped: true, rps: 0 })]);
     const row = firstRow(element);
 
     expect(row.classList).toContain('stopped');
@@ -72,11 +67,9 @@ describe('ScraperStatusList', () => {
     expect(bars(row)).toEqual([['amazon-pdp-1 pending usage', '90']]);
   });
 
-  it('says so without reports', async () => {
+  it('says so without scraper configs', async () => {
     const element = await render([]);
 
-    expect(element.querySelector('.empty-row')?.textContent).toContain(
-      'No reports in the last 7 days',
-    );
+    expect(element.querySelector('.empty-row')?.textContent).toContain('No scraper configs');
   });
 });

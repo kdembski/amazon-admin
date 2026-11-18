@@ -44,7 +44,7 @@ export const countSeries: ScraperCountSeriesByKey = {
 
 export const status: ScraperStatus = {
   scraper: 'amazon-pdp-1',
-  lastReportAt: '2026-10-26T09:50:00.000Z',
+  stopped: true,
   itemsPerSecond: 2,
   requestsPerSecond: 8,
   rps: 10,

@@ -80,7 +80,7 @@ describe('Scrapers', () => {
       [
         {
           scraper: 'amazon-plp',
-          lastReportAt: '2000-01-01T00:00:00.000Z',
+          stopped: true,
           itemsPerSecond: 0,
           requestsPerSecond: 0,
           rps: 0,
