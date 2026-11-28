@@ -48,10 +48,11 @@ export interface ScraperMetricSummary extends ScraperMetrics {
   previousDirectBytes: number;
 }
 
-// Averages of the last hour: rates over the whole hour, gauges over its reports; rps and concurrency from ScraperConfig, scrapers without a row are left out
+// One per ScraperConfig row; averages of the last hour: rates over the whole hour, gauges over its reports
 export interface ScraperStatus {
   scraper: string;
-  lastReportAt: string;
+  // No report in the last 5 minutes
+  stopped: boolean;
   itemsPerSecond: number;
   requestsPerSecond: number;
   // 0 = no limit

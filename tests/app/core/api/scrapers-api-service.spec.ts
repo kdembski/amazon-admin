@@ -40,7 +40,7 @@ describe('ScrapersApiService', () => {
     let body: unknown;
     api.getStatuses().subscribe((value) => (body = value));
 
-    http.expectOne('/api/scrapers/statuses').flush([{ scraper: 'a', lastReportAt: 't' }]);
-    expect(body).toEqual([{ scraper: 'a', lastReportAt: 't' }]);
+    http.expectOne('/api/scrapers/statuses').flush([{ scraper: 'a', stopped: false }]);
+    expect(body).toEqual([{ scraper: 'a', stopped: false }]);
   });
 });

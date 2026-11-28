@@ -3,15 +3,9 @@
     <ng-container matColumnDef="scraper">
       <th mat-header-cell *matHeaderCellDef>Scraper</th>
       <td mat-cell *matCellDef="let row">
-        @let state = row.stopped ? 'Stopped' : 'Running';
         <div class="name">
           {{ row.scraper }}
-          <span
-            class="status"
-            [title]="state + ', last report ' + (row.lastReportAt | date: 'dd.MM HH:mm')"
-          >
-            {{ state }}
-          </span>
+          <span class="status">{{ row.stopped ? 'Stopped' : 'Running' }}</span>
         </div>
       </td>
     </ng-container>
@@ -52,7 +46,7 @@
     <tr mat-header-row *matHeaderRowDef="columns"></tr>
     <tr mat-row *matRowDef="let row; columns: columns" [class.stopped]="row.stopped"></tr>
     <tr class="empty-row" *matNoDataRow>
-      <td [attr.colspan]="columns.length">No reports in the last 7 days</td>
+      <td [attr.colspan]="columns.length">No scraper configs</td>
     </tr>
   </table>
 </div>

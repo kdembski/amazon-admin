@@ -1,20 +1,19 @@
-import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatTableModule } from '@angular/material/table';
 import { formatNumber } from '@app/shared/format/format-number';
-import { ScraperStatusRow } from '@app/types/scrapers';
+import { ScraperStatus } from '@app/types/api-dtos';
 
 const NO_LIMIT = 0;
 
 @Component({
   selector: 'app-scraper-status-list',
-  imports: [DatePipe, MatProgressBar, MatTableModule],
+  imports: [MatProgressBar, MatTableModule],
   templateUrl: './scraper-status-list.html',
   styleUrl: './scraper-status-list.scss',
 })
 export class ScraperStatusList {
-  readonly rows = input.required<ScraperStatusRow[]>();
+  readonly rows = input.required<ScraperStatus[]>();
 
   protected readonly formatNumber = formatNumber;
   protected readonly columns = ['scraper', 'itemsPerSecond', 'rps', 'pending', 'openConnections'];
