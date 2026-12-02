@@ -1,5 +1,8 @@
 # amazon-admin
 
+[![CI](https://github.com/kdembski/amazon-admin/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kdembski/amazon-admin/actions/workflows/ci.yml)
+[![Deploy](https://github.com/kdembski/amazon-admin/actions/workflows/deploy.yml/badge.svg)](https://github.com/kdembski/amazon-admin/actions/workflows/deploy.yml)
+
 Admin panel for amazon-server with scraping and scraper statistics.
 
 Views:
