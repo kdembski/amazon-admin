@@ -5,6 +5,7 @@ import {
   requestPercent,
 } from '@app/features/scrapers/scraper-count-metrics';
 import { toCountSeries, toTotalCountSeries } from '@app/features/scrapers/scraper-count-series';
+import { COUNTRY_COLORS } from '@app/shared/charts/chart-colors';
 import { ScraperCountPoint, ScraperCountSeries } from '@app/types/api-dtos';
 
 const range = {
@@ -60,6 +61,17 @@ describe('toCountSeries', () => {
       ['pl proxy', 0],
       ['pl direct', 0],
     ]);
+  });
+
+  it('colours country lines by their country code and leaves the others to the palette', () => {
+    const result = toCountSeries(
+      [{ group: 'Polska', countryCode: 'pl', points: [] }, ...countries],
+      range,
+      'day',
+      wasted,
+    );
+
+    expect(result.map((s) => s.color)).toEqual([COUNTRY_COLORS['PL'], undefined, undefined]);
   });
 
   it('shows 0 attempts/item for an hour without items', () => {

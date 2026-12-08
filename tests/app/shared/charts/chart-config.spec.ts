@@ -26,6 +26,13 @@ describe('toDatasets', () => {
     expect(a.borderColor).not.toBe(b.borderColor);
   });
 
+  it('uses the color of the series when it has one', () => {
+    const [a] = toDatasets([{ ...series[0], color: '#123456' }], true, false);
+
+    expect(a.borderColor).toBe('#123456');
+    expect(a.backgroundColor).toBe('#12345633');
+  });
+
   it('fills with a transparent color and shows points for the labels', () => {
     const [a] = toDatasets(series, true, true);
 

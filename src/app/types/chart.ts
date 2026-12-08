@@ -11,6 +11,7 @@ export interface ChartPoint {
 export interface ChartSeries {
   label: string;
   hidden?: boolean;
+  color?: string;
   points: ChartPoint[];
 }
 

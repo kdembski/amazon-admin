@@ -1,4 +1,5 @@
 import { toBuckets } from '@app/shared/charts/buckets';
+import { COUNTRY_COLORS } from '@app/shared/charts/chart-colors';
 import { chartPoints } from '@app/shared/charts/to-chart-points';
 import { sumFields } from '@app/shared/math/sum';
 import { ScraperCountPoint, ScraperCountSeries } from '@app/types/api-dtos';
@@ -45,11 +46,12 @@ export const toCountSeries = (
   unit: Granularity,
   lines: Record<string, (point: ScraperCountPoint) => number>,
 ): ChartSeries[] => {
-  return series.flatMap(({ group, points }) => {
+  return series.flatMap(({ group, countryCode, points }) => {
     const buckets = toBuckets(points, range, unit, emptyCountPoint, sumCountPoints);
 
     return Object.entries(lines).map(([name, value]) => ({
       label: lineLabel(group, name),
+      color: COUNTRY_COLORS[countryCode?.toUpperCase() ?? ''],
       points: chartPoints(buckets, value),
     }));
   });
