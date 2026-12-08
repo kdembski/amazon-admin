@@ -134,6 +134,30 @@ import { LineSelectSource } from '@app/types/scrapers';
     .line-select-panel .fi {
       margin-right: 8px;
     }
+
+    @supports (anchor-name: --line-select) {
+      app-line-select {
+        anchor-scope: --line-select;
+      }
+
+      app-line-select .mat-mdc-select-trigger {
+        anchor-name: --line-select;
+      }
+
+      app-line-select .cdk-overlay-connected-position-bounding-box {
+        position-anchor: --line-select;
+        position-area: block-end span-inline-end;
+        position-try-fallbacks: flip-block;
+        inset: auto !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 4px 0 0;
+      }
+
+      app-line-select div.mat-mdc-select-panel.line-select-panel {
+        margin: 0;
+      }
+    }
   `,
 })
 export class LineSelect {
