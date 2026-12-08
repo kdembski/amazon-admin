@@ -12,6 +12,10 @@ describe('Http503Store', () => {
   it('derives 503 % per country', () => {
     const { store } = setupStore(Http503Store);
 
-    expect(maxValues(store.chart())).toEqual([['de', 5]]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 5],
+      ['de', 5],
+      ['amazon-pdp-1', 5],
+    ]);
   });
 });

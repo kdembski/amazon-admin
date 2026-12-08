@@ -9,32 +9,36 @@ describe('TransferStore', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it('derives proxy and direct megabytes per country', () => {
+  it('starts with proxy and direct megabytes together', () => {
     const { store } = setupStore(TransferStore);
 
+    expect(store.mode()).toBe('total');
     expect(maxValues(store.chart())).toEqual([
-      ['de proxy', 3],
-      ['de direct', 1],
+      ['Total', 4],
+      ['de', 4],
+      ['amazon-pdp-1', 4],
     ]);
   });
 
-  it('switches the countries off and on without a reload', () => {
-    const { api, store } = setupStore(TransferStore);
-    const calls = api.getCountSeries.mock.calls.length;
-    const hidden = () => store.chart()?.series.map((line) => line.hidden);
+  it('switches between proxy and direct megabytes and keeps the selection', () => {
+    const { store } = setupStore(TransferStore);
 
-    expect(store.countries()).toEqual(['de']);
-    expect(store.visibleCountries()).toEqual(['de']);
-    expect(hidden()).toEqual([false, false]);
+    store.setSelection(['de']);
+    store.setMode('proxy');
 
-    store.setVisibleCountries([]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 3],
+      ['de', 3],
+      ['amazon-pdp-1', 3],
+    ]);
+    expect(store.selection()).toEqual(['de']);
 
-    expect(store.visibleCountries()).toEqual([]);
-    expect(hidden()).toEqual([true, true]);
+    store.setMode('direct');
 
-    store.setVisibleCountries(['de']);
-
-    expect(hidden()).toEqual([false, false]);
-    expect(api.getCountSeries.mock.calls.length).toBe(calls);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 1],
+      ['de', 1],
+      ['amazon-pdp-1', 1],
+    ]);
   });
 });

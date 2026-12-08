@@ -4,6 +4,7 @@ import { sumFields } from '@app/shared/math/sum';
 import { ScraperCountPoint, ScraperCountSeries } from '@app/types/api-dtos';
 import { ChartSeries } from '@app/types/chart';
 import { Granularity, TimeRange } from '@app/types/time-range';
+import { TOTAL } from './line-selection';
 
 const COUNT_FIELDS = [
   'requests',
@@ -22,6 +23,19 @@ const sumCountPoints = (dayStart: Date, points: ScraperCountPoint[]): ScraperCou
   t: dayStart.toISOString(),
   ...sumFields(points, COUNT_FIELDS),
 });
+
+export const toTotalCountSeries = (series: ScraperCountSeries[]): ScraperCountSeries => {
+  const byHour = new Map<string, ScraperCountPoint[]>();
+
+  series.forEach(({ points }) => {
+    points.forEach((point) => byHour.set(point.t, [...(byHour.get(point.t) ?? []), point]));
+  });
+
+  return {
+    group: TOTAL,
+    points: [...byHour].map(([t, points]) => ({ t, ...sumFields(points, COUNT_FIELDS) })),
+  };
+};
 
 const lineLabel = (group: string, name: string) => (name ? `${group} ${name}` : group);
 

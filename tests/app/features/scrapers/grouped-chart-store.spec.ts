@@ -1,7 +1,8 @@
+import { TestBed } from '@angular/core/testing';
 import { groupedChartStore } from '@app/features/scrapers/grouped-chart-store';
 import { maxValues, setupStore, START } from './store-fixtures';
 
-const WastedCountStore = groupedChartStore((point) => point.wasted);
+const WastedCountStore = groupedChartStore({ value: (point) => point.wasted }, 'value');
 
 describe('groupedChartStore', () => {
   beforeEach(() => {
@@ -11,21 +12,48 @@ describe('groupedChartStore', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it('starts grouped by country', () => {
+  const hidden = (store: InstanceType<typeof WastedCountStore>) => {
+    return store.chart()?.series.map((line) => line.hidden);
+  };
+
+  it('starts with only Total shown and lists the countries and scrapers', () => {
     const { store } = setupStore(WastedCountStore);
 
-    expect(store.group()).toBe('country');
-    expect(maxValues(store.chart())).toEqual([['de', 20]]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 20],
+      ['de', 20],
+      ['amazon-pdp-1', 50],
+    ]);
+    expect(hidden(store)).toEqual([false, true, true]);
+    expect(store.lineOptions()).toEqual([
+      { label: null, lines: ['Total'] },
+      { label: 'Countries', lines: ['de'] },
+      { label: 'Scrapers', lines: ['amazon-pdp-1'] },
+    ]);
+    expect(store.selection()).toEqual(['Total']);
   });
 
-  it('switches between countries and scrapers without a reload', () => {
+  it('shows countries and scrapers together without a reload', () => {
     const { api, store } = setupStore(WastedCountStore);
     const calls = api.getCountSeries.mock.calls.length;
 
-    store.setGroup('scraper');
+    store.setSelection(['de', 'amazon-pdp-1']);
 
-    expect(store.group()).toBe('scraper');
-    expect(maxValues(store.chart())).toEqual([['amazon-pdp-1', 50]]);
+    expect(store.selection()).toEqual(['de', 'amazon-pdp-1']);
+    expect(hidden(store)).toEqual([true, false, false]);
     expect(api.getCountSeries.mock.calls.length).toBe(calls);
+  });
+
+  it('keeps the selection when the range reloads', () => {
+    const { api, store } = setupStore(WastedCountStore);
+    const calls = api.getCountSeries.mock.calls.length;
+
+    store.setSelection(['de']);
+    store.setPreset('7d');
+    TestBed.tick();
+
+    expect(api.getCountSeries.mock.calls.length).toBeGreaterThan(calls);
+    expect(store.selection()).toEqual(['de']);
+    expect(hidden(store)).toEqual([true, false, true]);
   });
 });

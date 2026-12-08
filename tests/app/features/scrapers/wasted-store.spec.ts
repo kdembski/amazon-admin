@@ -9,9 +9,13 @@ describe('WastedStore', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  it('derives wasted % per country', () => {
+  it('derives wasted % for Total, every country and every scraper', () => {
     const { store } = setupStore(WastedStore);
 
-    expect(maxValues(store.chart())).toEqual([['de', 10]]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 10],
+      ['de', 10],
+      ['amazon-pdp-1', 25],
+    ]);
   });
 });

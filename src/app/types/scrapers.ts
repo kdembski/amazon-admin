@@ -1,18 +1,24 @@
 import { Signal } from '@angular/core';
 import { ScraperMetricSummary, ScraperSeriesPoint } from './api-dtos';
-import { ChartSeries } from './chart';
 
 export type ScraperChartField = keyof Omit<ScraperSeriesPoint, 't' | 'requests'>;
 
 export type ScraperSummaryField = (summary: ScraperMetricSummary) => number;
 
-export interface CountryTransfer {
-  country: string;
-  series: ChartSeries[];
+export type TransferMode = 'proxy' | 'direct' | 'total';
+
+export interface LineOptionGroup {
+  label: string | null;
+  lines: string[];
 }
 
-export interface CountryToggleSource {
-  countries: Signal<string[]>;
-  visibleCountries: Signal<string[]>;
-  setVisibleCountries: (visible: string[]) => void;
+export interface LineSelectSource {
+  lineOptions: Signal<LineOptionGroup[]>;
+  selection: Signal<string[]>;
+  setSelection: (values: string[]) => void;
+}
+
+export interface TransferModeSource {
+  mode: Signal<TransferMode>;
+  setMode: (mode: TransferMode) => void;
 }

@@ -12,6 +12,10 @@ describe('AttemptsStore', () => {
   it('derives attempts/item per country', () => {
     const { store } = setupStore(AttemptsStore);
 
-    expect(maxValues(store.chart())).toEqual([['de', 1.5]]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 1.5],
+      ['de', 1.5],
+      ['amazon-pdp-1', 1.5],
+    ]);
   });
 });

@@ -14,7 +14,8 @@
 </app-range-panel>
 
 <app-range-panel heading="Items/s" [source]="items" [chart]="true">
-  @if (items.data(); as chart) {
+  <app-line-select panelActions [source]="items" label="Items/s lines" />
+  @if (items.chart(); as chart) {
     <app-time-series-chart [series]="chart.series" [unit]="chart.unit" />
   }
 </app-range-panel>
@@ -24,8 +25,9 @@
 <app-grouped-chart-panel heading="Captcha %" [source]="captcha" />
 <app-grouped-chart-panel heading="503 %" [source]="http503" />
 
-<app-range-panel heading="Transfer in + out (MB) per country" [source]="transfer" [chart]="true">
-  <app-country-toggle panelActions [source]="transfer" label="Transfer countries" />
+<app-range-panel heading="Transfer in + out (MB)" [source]="transfer" [chart]="true">
+  <app-transfer-mode-toggle panelActions [source]="transfer" label="Transfer bytes" />
+  <app-line-select panelActions [source]="transfer" label="Transfer lines" />
   @if (transfer.chart(); as chart) {
     <app-time-series-chart [series]="chart.series" [unit]="chart.unit" />
   }

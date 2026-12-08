@@ -4,7 +4,7 @@ import {
   proxyMegabytes,
   requestPercent,
 } from '@app/features/scrapers/scraper-count-metrics';
-import { toCountSeries } from '@app/features/scrapers/scraper-count-series';
+import { toCountSeries, toTotalCountSeries } from '@app/features/scrapers/scraper-count-series';
 import { ScraperCountPoint, ScraperCountSeries } from '@app/types/api-dtos';
 
 const range = {
@@ -66,5 +66,36 @@ describe('toCountSeries', () => {
     const [de] = toCountSeries(countries, range, 'hour', { '': attemptsPerItem });
 
     expect(de.points.map((p) => p.value)).toEqual([2, 0, 2]);
+  });
+});
+
+describe('toTotalCountSeries', () => {
+  const point = (t: string, requests: number): ScraperCountPoint => ({
+    t,
+    requests,
+    wasted: 0,
+    captcha: 0,
+    http503: 0,
+    items: 0,
+    itemAttempts: 0,
+    proxyBytes: 0,
+    directBytes: 0,
+  });
+
+  it('sums the counts of every group per hour', () => {
+    const total = toTotalCountSeries([
+      { group: 'de', points: [point(at(10), 200), point(at(11), 5)] },
+      { group: 'fr', points: [point(at(10), 100)] },
+    ]);
+
+    expect(total.group).toBe('Total');
+    expect(total.points.map((p) => [p.t, p.requests])).toEqual([
+      [at(10), 300],
+      [at(11), 5],
+    ]);
+  });
+
+  it('gives an empty Total without groups', () => {
+    expect(toTotalCountSeries([])).toEqual({ group: 'Total', points: [] });
   });
 });
