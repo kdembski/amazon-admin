@@ -1,6 +1,7 @@
 import { computed } from '@angular/core';
 import { patchState, signalStore, withComputed, withMethods, withState } from '@ngrx/signals';
 import { withChart } from '@app/shared/charts/chart-store';
+import { countryName } from '@app/shared/format/country-name';
 import { ScraperCountPoint, ScraperCountSeriesByKey } from '@app/types/api-dtos';
 import { ChartSeries } from '@app/types/chart';
 import { Granularity, TimeRange } from '@app/types/time-range';
@@ -13,7 +14,11 @@ export const groupedChartStore = <M extends string>(
   mode: M,
 ) => {
   const toLines = (dto: ScraperCountSeriesByKey, range: TimeRange, unit: Granularity) => {
-    const groups = [toTotalCountSeries(dto.country), ...dto.country, ...dto.scraper];
+    const countries = dto.country.map((series) => ({
+      ...series,
+      group: series.countryCode ? countryName(series.countryCode) : series.group,
+    }));
+    const groups = [toTotalCountSeries(countries), ...countries, ...dto.scraper];
     const entries = (Object.keys(values) as M[]).map((key) => [
       key,
       toCountSeries(groups, range, unit, { '': values[key] }),
@@ -21,8 +26,8 @@ export const groupedChartStore = <M extends string>(
 
     return {
       lines: Object.fromEntries(entries) as Record<M, ChartSeries[]>,
-      countries: dto.country.map(({ group }) => group),
-      scrapers: dto.scraper.map(({ group }) => group),
+      countries: countries.map(({ group, countryCode }) => ({ name: group, flag: countryCode })),
+      scrapers: dto.scraper.map(({ group }) => ({ name: group })),
     };
   };
 
@@ -31,7 +36,7 @@ export const groupedChartStore = <M extends string>(
     withState({ mode, selection: [TOTAL] }),
     withComputed(({ data, mode, selection }) => ({
       lineOptions: computed(() => [
-        { label: null, lines: [TOTAL] },
+        { label: null, lines: [{ name: TOTAL }] },
         { label: 'Countries', lines: data()?.series.countries ?? [] },
         { label: 'Scrapers', lines: data()?.series.scrapers ?? [] },
       ]),

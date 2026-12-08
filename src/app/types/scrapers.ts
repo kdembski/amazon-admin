@@ -7,9 +7,14 @@ export type ScraperSummaryField = (summary: ScraperMetricSummary) => number;
 
 export type TransferMode = 'proxy' | 'direct' | 'total';
 
+export interface LineOption {
+  name: string;
+  flag?: string;
+}
+
 export interface LineOptionGroup {
   label: string | null;
-  lines: string[];
+  lines: LineOption[];
 }
 
 export interface LineSelectSource {

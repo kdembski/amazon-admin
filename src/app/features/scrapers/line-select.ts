@@ -22,13 +22,18 @@ import { LineSelectSource } from '@app/types/scrapers';
       @for (group of source().lineOptions(); track group.label) {
         @if (group.label; as label) {
           <mat-optgroup [label]="label">
-            @for (line of group.lines; track line) {
-              <mat-option [value]="line">{{ line }}</mat-option>
+            @for (line of group.lines; track line.name) {
+              <mat-option [value]="line.name">
+                @if (line.flag) {
+                  <span class="fi fi-{{ line.flag }}" aria-hidden="true"></span>
+                }
+                {{ line.name }}
+              </mat-option>
             }
           </mat-optgroup>
         } @else {
-          @for (line of group.lines; track line) {
-            <mat-option [value]="line">{{ line }}</mat-option>
+          @for (line of group.lines; track line.name) {
+            <mat-option [value]="line.name">{{ line.name }}</mat-option>
           }
         }
       }
@@ -124,6 +129,10 @@ import { LineSelectSource } from '@app/types/scrapers';
 
     .line-select-panel .mdc-list-item__primary-text {
       white-space: nowrap;
+    }
+
+    .line-select-panel .fi {
+      margin-right: 8px;
     }
   `,
 })

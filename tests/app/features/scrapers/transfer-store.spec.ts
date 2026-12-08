@@ -15,7 +15,7 @@ describe('TransferStore', () => {
     expect(store.mode()).toBe('total');
     expect(maxValues(store.chart())).toEqual([
       ['Total', 4],
-      ['de', 4],
+      ['Niemcy', 4],
       ['amazon-pdp-1', 4],
     ]);
   });
@@ -23,21 +23,21 @@ describe('TransferStore', () => {
   it('switches between proxy and direct megabytes and keeps the selection', () => {
     const { store } = setupStore(TransferStore);
 
-    store.setSelection(['de']);
+    store.setSelection(['Niemcy']);
     store.setMode('proxy');
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 3],
-      ['de', 3],
+      ['Niemcy', 3],
       ['amazon-pdp-1', 3],
     ]);
-    expect(store.selection()).toEqual(['de']);
+    expect(store.selection()).toEqual(['Niemcy']);
 
     store.setMode('direct');
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 1],
-      ['de', 1],
+      ['Niemcy', 1],
       ['amazon-pdp-1', 1],
     ]);
   });

@@ -14,7 +14,7 @@ describe('CaptchaStore', () => {
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 2],
-      ['de', 2],
+      ['Niemcy', 2],
       ['amazon-pdp-1', 2],
     ]);
   });

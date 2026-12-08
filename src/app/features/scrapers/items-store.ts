@@ -18,7 +18,10 @@ export const ItemsStore = signalStore(
   withState({ selection: [TOTAL] }),
   withComputed(({ data, selection }) => ({
     lineOptions: computed(() => [
-      { label: null, lines: data()?.series.map((line) => line.label) ?? [TOTAL] },
+      {
+        label: null,
+        lines: (data()?.series.map((line) => line.label) ?? [TOTAL]).map((name) => ({ name })),
+      },
     ]),
     chart: computed(() => {
       const loaded = data();

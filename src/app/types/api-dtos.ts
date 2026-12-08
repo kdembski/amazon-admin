@@ -92,6 +92,8 @@ export interface ScraperCountPoint {
 
 export interface ScraperCountSeries {
   group: string;
+  // Country.code of the AmazonCountry with this tld; only in the country series
+  countryCode?: string;
   points: ScraperCountPoint[];
 }
 

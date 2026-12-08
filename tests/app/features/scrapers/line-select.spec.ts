@@ -7,9 +7,9 @@ const render = async (initial = ['Total']) => {
   const selection = signal(initial);
   const source = {
     lineOptions: signal([
-      { label: null, lines: ['Total'] },
-      { label: 'Countries', lines: ['de'] },
-      { label: 'Scrapers', lines: ['amazon-pdp-1'] },
+      { label: null, lines: [{ name: 'Total' }] },
+      { label: 'Countries', lines: [{ name: 'Niemcy', flag: 'de' }] },
+      { label: 'Scrapers', lines: [{ name: 'amazon-pdp-1' }] },
     ]),
     selection,
     setSelection: vi.fn((values: string[]) => selection.set(values)),
@@ -44,9 +44,11 @@ describe('LineSelect', () => {
 
     expect(options.map((option) => option.textContent?.trim())).toEqual([
       'Total',
-      'de',
+      'Niemcy',
       'amazon-pdp-1',
     ]);
+    expect(options[1].querySelector('.fi.fi-de')?.getAttribute('aria-hidden')).toBe('true');
+    expect(options[0].querySelector('.fi')).toBeNull();
     expect(
       groups.map((group) => group.querySelector('.mat-mdc-optgroup-label')?.textContent?.trim()),
     ).toEqual(['Countries', 'Scrapers']);
@@ -58,7 +60,7 @@ describe('LineSelect', () => {
   });
 
   it('clears the selection from inside the dropdown and keeps the focus on it', async () => {
-    const { fixture, source, element } = await render(['Total', 'de']);
+    const { fixture, source, element } = await render(['Total', 'Niemcy']);
 
     expect(clearButton(element)?.getAttribute('aria-label')).toBe('Clear Wasted % lines');
 

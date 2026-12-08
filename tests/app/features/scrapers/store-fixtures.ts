@@ -38,7 +38,7 @@ export const countPoint: ScraperCountPoint = {
 };
 
 export const countSeries: ScraperCountSeriesByKey = {
-  country: [{ group: 'de', points: [countPoint] }],
+  country: [{ group: 'de', countryCode: 'de', points: [countPoint] }],
   scraper: [{ group: 'amazon-pdp-1', points: [{ ...countPoint, wasted: 50 }] }],
 };
 

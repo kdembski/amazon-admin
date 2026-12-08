@@ -14,7 +14,7 @@ describe('WastedStore', () => {
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 10],
-      ['de', 10],
+      ['Niemcy', 10],
       ['amazon-pdp-1', 25],
     ]);
   });

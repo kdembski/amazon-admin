@@ -15,7 +15,7 @@ const render = async () => {
     staleSince: signal(null),
     preset: signal<RangePreset>('1d'),
     setPreset: vi.fn(),
-    lineOptions: signal([{ label: null, lines: ['Total', 'de'] }]),
+    lineOptions: signal([{ label: null, lines: [{ name: 'Total' }, { name: 'de' }] }]),
     selection: signal(['Total']),
     setSelection: vi.fn(),
   };

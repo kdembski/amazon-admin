@@ -21,14 +21,14 @@ describe('groupedChartStore', () => {
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 20],
-      ['de', 20],
+      ['Niemcy', 20],
       ['amazon-pdp-1', 50],
     ]);
     expect(hidden(store)).toEqual([false, true, true]);
     expect(store.lineOptions()).toEqual([
-      { label: null, lines: ['Total'] },
-      { label: 'Countries', lines: ['de'] },
-      { label: 'Scrapers', lines: ['amazon-pdp-1'] },
+      { label: null, lines: [{ name: 'Total' }] },
+      { label: 'Countries', lines: [{ name: 'Niemcy', flag: 'de' }] },
+      { label: 'Scrapers', lines: [{ name: 'amazon-pdp-1' }] },
     ]);
     expect(store.selection()).toEqual(['Total']);
   });
@@ -37,9 +37,9 @@ describe('groupedChartStore', () => {
     const { api, store } = setupStore(WastedCountStore);
     const calls = api.getCountSeries.mock.calls.length;
 
-    store.setSelection(['de', 'amazon-pdp-1']);
+    store.setSelection(['Niemcy', 'amazon-pdp-1']);
 
-    expect(store.selection()).toEqual(['de', 'amazon-pdp-1']);
+    expect(store.selection()).toEqual(['Niemcy', 'amazon-pdp-1']);
     expect(hidden(store)).toEqual([true, false, false]);
     expect(api.getCountSeries.mock.calls.length).toBe(calls);
   });
@@ -48,12 +48,12 @@ describe('groupedChartStore', () => {
     const { api, store } = setupStore(WastedCountStore);
     const calls = api.getCountSeries.mock.calls.length;
 
-    store.setSelection(['de']);
+    store.setSelection(['Niemcy']);
     store.setPreset('7d');
     TestBed.tick();
 
     expect(api.getCountSeries.mock.calls.length).toBeGreaterThan(calls);
-    expect(store.selection()).toEqual(['de']);
+    expect(store.selection()).toEqual(['Niemcy']);
     expect(hidden(store)).toEqual([true, false, true]);
   });
 });

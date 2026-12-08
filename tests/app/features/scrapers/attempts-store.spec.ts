@@ -14,7 +14,7 @@ describe('AttemptsStore', () => {
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 1.5],
-      ['de', 1.5],
+      ['Niemcy', 1.5],
       ['amazon-pdp-1', 1.5],
     ]);
   });

@@ -23,7 +23,9 @@ describe('ItemsStore', () => {
     ]);
     expect(store.chart()?.series[0].points).toHaveLength(24);
     expect(hidden(store)).toEqual([false, true]);
-    expect(store.lineOptions()).toEqual([{ label: null, lines: ['Total', 'amazon-pdp-1'] }]);
+    expect(store.lineOptions()).toEqual([
+      { label: null, lines: [{ name: 'Total' }, { name: 'amazon-pdp-1' }] },
+    ]);
   });
 
   it('shows the selected scrapers', () => {

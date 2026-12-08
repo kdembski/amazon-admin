@@ -14,7 +14,7 @@ describe('Http503Store', () => {
 
     expect(maxValues(store.chart())).toEqual([
       ['Total', 5],
-      ['de', 5],
+      ['Niemcy', 5],
       ['amazon-pdp-1', 5],
     ]);
   });
