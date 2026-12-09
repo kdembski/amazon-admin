@@ -40,6 +40,8 @@ export const toChartOptions = ({
         display: series.length > 1,
         labels: {
           color: text,
+          boxWidth: 12,
+          boxHeight: 12,
           filter: (item: LegendItem) => !series[item.datasetIndex ?? 0].hidden,
         },
       },
