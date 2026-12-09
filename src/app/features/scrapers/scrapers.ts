@@ -4,25 +4,27 @@ import { RangePanel } from '@app/shared/range-panel/range-panel';
 import { SummarySection } from '@app/shared/summary/summary-section';
 import { AttemptsStore } from './attempts-store';
 import { CaptchaStore } from './captcha-store';
-import { CountryToggle } from './country-toggle';
 import { GroupedChartPanel } from './grouped-chart-panel';
 import { Http503Store } from './http503-store';
 import { ItemsStore } from './items-store';
+import { LineSelect } from './line-select';
 import { ScraperStatusList } from './scraper-status-list';
 import { ScraperSummaryStore } from './scraper-summary-store';
 import { StatusStore } from './status-store';
+import { TransferModeToggle } from './transfer-mode-toggle';
 import { TransferStore } from './transfer-store';
 import { WastedStore } from './wasted-store';
 
 @Component({
   selector: 'app-scrapers',
   imports: [
-    CountryToggle,
     GroupedChartPanel,
+    LineSelect,
     RangePanel,
     ScraperStatusList,
     SummarySection,
     TimeSeriesChart,
+    TransferModeToggle,
   ],
   providers: [
     StatusStore,

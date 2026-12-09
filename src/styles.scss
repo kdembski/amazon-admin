@@ -1,4 +1,7 @@
 @use '@angular/material' as mat;
+@use 'flag-icons/sass/flag-icons' with (
+  $flag-icons-use-square: false
+);
 
 html {
   height: 100%;

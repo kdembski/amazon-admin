@@ -4,6 +4,7 @@ import {
   megabytes,
   proxyMegabytes,
   requestPercent,
+  totalMegabytes,
 } from '@app/features/scrapers/scraper-count-metrics';
 import { ScraperCountPoint } from '@app/types/api-dtos';
 
@@ -48,5 +49,11 @@ describe('attemptsPerItem', () => {
 describe('proxyMegabytes and directMegabytes', () => {
   it('turn the bytes of each kind into megabytes', () => {
     expect([proxyMegabytes(point), directMegabytes(point)]).toEqual([2, 0.5]);
+  });
+});
+
+describe('totalMegabytes', () => {
+  it('adds the proxy and direct bytes in megabytes', () => {
+    expect(totalMegabytes(point)).toBe(2.5);
   });
 });

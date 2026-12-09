@@ -49,6 +49,8 @@ Tests: every component, service, store and helper gets a spec at the mirrored pa
 
 - Strict types, no `any` (use `unknown`); infer obvious types.
 - Styles in `px`, never `rem` or `em`.
+- No strong animations when elements appear (scale, slide, fade-in); turn them off on Material components with a
+  `MATERIAL_ANIMATIONS` provider (`{ animationsDisabled: true }`).
 - Standalone functions as `const` arrows, never `function`; class members stay methods.
 - A blank line between function body sections (declarations, guards, main step, `return`).
 - No `standalone: true`, no explicit `OnPush` (defaults).

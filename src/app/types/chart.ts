@@ -1,5 +1,6 @@
 import { Signal } from '@angular/core';
 import { RangePanelSource } from './range-panel';
+import { LineSelectSource } from './scrapers';
 import { Granularity } from './time-range';
 
 export interface ChartPoint {
@@ -10,17 +11,13 @@ export interface ChartPoint {
 export interface ChartSeries {
   label: string;
   hidden?: boolean;
+  color?: string;
   points: ChartPoint[];
 }
 
 export interface ChartData<S = ChartSeries[]> {
   series: S;
   unit: Granularity;
-}
-
-export interface GroupedChartSource<G extends string> {
-  group: Signal<G>;
-  setGroup: (group: G) => void;
 }
 
 export type ChartType = 'line' | 'bar';
@@ -35,7 +32,6 @@ export interface ChartOptionsInput {
   grid: string;
 }
 
-export interface GroupedChartPanelSource<G extends string>
-  extends RangePanelSource, GroupedChartSource<G> {
+export interface ChartPanelSource extends RangePanelSource, LineSelectSource {
   chart: Signal<ChartData | null>;
 }

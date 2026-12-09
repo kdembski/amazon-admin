@@ -39,3 +39,4 @@ __screenshots__/
 Thumbs.db
 .env
 .playwright-mcp/
+/docs/superpowers/

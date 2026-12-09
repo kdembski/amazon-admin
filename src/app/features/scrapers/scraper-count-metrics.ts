@@ -15,3 +15,7 @@ export const attemptsPerItem = (point: ScraperCountPoint) => {
 export const proxyMegabytes = (point: ScraperCountPoint) => megabytes(point.proxyBytes);
 
 export const directMegabytes = (point: ScraperCountPoint) => megabytes(point.directBytes);
+
+export const totalMegabytes = (point: ScraperCountPoint) => {
+  return megabytes(point.proxyBytes + point.directBytes);
+};

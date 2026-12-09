@@ -97,6 +97,13 @@ describe('Scrapers', () => {
     expect(element.querySelector('tr.stopped .status')?.textContent).toContain('Stopped');
   });
 
+  it('gives every chart a line dropdown and Transfer a mode toggle', async () => {
+    const element = await render([]);
+
+    expect(element.querySelectorAll('app-line-select')).toHaveLength(6);
+    expect(element.querySelectorAll('app-transfer-mode-toggle')).toHaveLength(1);
+  });
+
   it('has only the status table', async () => {
     const element = await render([summary('amazon-pdp-1', 9.5)]);
 

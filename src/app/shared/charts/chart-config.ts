@@ -5,7 +5,7 @@ import { seriesColor } from './chart-colors';
 
 export const toDatasets = (series: ChartSeries[], fill: boolean, pointLabels: boolean) => {
   return series.map((line, index) => {
-    const color = seriesColor(index);
+    const color = line.color ?? seriesColor(index);
 
     return {
       label: line.label,
@@ -40,6 +40,8 @@ export const toChartOptions = ({
         display: series.length > 1,
         labels: {
           color: text,
+          boxWidth: 12,
+          boxHeight: 12,
           filter: (item: LegendItem) => !series[item.datasetIndex ?? 0].hidden,
         },
       },

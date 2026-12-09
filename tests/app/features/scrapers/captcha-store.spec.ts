@@ -12,6 +12,10 @@ describe('CaptchaStore', () => {
   it('derives captcha % per country', () => {
     const { store } = setupStore(CaptchaStore);
 
-    expect(maxValues(store.chart())).toEqual([['de', 2]]);
+    expect(maxValues(store.chart())).toEqual([
+      ['Total', 2],
+      ['Niemcy', 2],
+      ['amazon-pdp-1', 2],
+    ]);
   });
 });
