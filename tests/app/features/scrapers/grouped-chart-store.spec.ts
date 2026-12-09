@@ -16,7 +16,7 @@ describe('groupedChartStore', () => {
     return store.chart()?.series.map((line) => line.hidden);
   };
 
-  it('starts with only Total shown and lists the countries and scrapers', () => {
+  it('starts with all countries shown and lists the countries and scrapers', () => {
     const { store } = setupStore(WastedCountStore);
 
     expect(maxValues(store.chart())).toEqual([
@@ -24,13 +24,21 @@ describe('groupedChartStore', () => {
       ['Niemcy', 20],
       ['amazon-pdp-1', 50],
     ]);
-    expect(hidden(store)).toEqual([false, true, true]);
+    expect(hidden(store)).toEqual([true, false, true]);
     expect(store.lineOptions()).toEqual([
       { label: null, lines: [{ name: 'Total' }] },
       { label: 'Countries', lines: [{ name: 'Niemcy', flag: 'de' }] },
       { label: 'Scrapers', lines: [{ name: 'amazon-pdp-1' }] },
     ]);
-    expect(store.selection()).toEqual(['Total']);
+    expect(store.selection()).toEqual(['Niemcy']);
+  });
+
+  it('keeps an empty selection after clearing', () => {
+    const { store } = setupStore(WastedCountStore);
+
+    store.setSelection([]);
+
+    expect(store.selection()).toEqual([]);
   });
 
   it('shows countries and scrapers together without a reload', () => {

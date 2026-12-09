@@ -33,7 +33,10 @@ export const groupedChartStore = <M extends string>(
 
   return signalStore(
     withChart(loadCountSeries, toLines),
-    withState({ mode, selection: [TOTAL] }),
+    withState({ mode, chosen: null as string[] | null }),
+    withComputed(({ data, chosen }) => ({
+      selection: computed(() => chosen() ?? data()?.series.countries.map(({ name }) => name) ?? []),
+    })),
     withComputed(({ data, mode, selection }) => ({
       lineOptions: computed(() => [
         { label: null, lines: [{ name: TOTAL }] },
@@ -53,7 +56,7 @@ export const groupedChartStore = <M extends string>(
     })),
     withMethods((store) => ({
       setMode: (mode: M) => patchState(store, { mode }),
-      setSelection: (selection: string[]) => patchState(store, { selection }),
+      setSelection: (selection: string[]) => patchState(store, { chosen: selection }),
     })),
   );
 };
